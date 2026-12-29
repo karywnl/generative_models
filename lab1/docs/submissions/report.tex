@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+
+\newcommand{\todo}[1]{\par\medskip\noindent\textcolor{red}{\textbf{[WRITE HERE:} \textit{#1}\textbf{]}}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large\textbf{ASSIGNMENT REPORT-1}}\\[0.7cm]
+{\large\textbf{CLUSTERING WITH K-MEANS AND GAUSSIAN MIXTURE MODELS}}\\[1.7cm]
+\textbf{Submitted by:}\\[0.4cm]
+\textbf{KARTHIKEYAN M} [26120004]\\[1.8cm]
+\textbf{Under the guidance of:}\\[0.4cm]
+\textbf{Dr. S. CHANDRAKALA}\\[1.5cm]
+\textbf{For the subject}\\[0.4cm]
+{\Large\textbf{Deep Generative Models}}\\[0.3cm]
+\textbf{(26AI5702)}
+\vspace{2cm}
+
+{\textbf{DEPARTMENT OF COMPUTER SCIENCE \& ENGINEERING}\\[0.3cm]
+\textbf{SHIV NADAR UNIVERSITY, CHENNAI}\\[0.3cm]
+\textbf{DECEMBER 2026}}
+\end{titlepage}
+
+\section*{INTRODUCTION}
+\todo{Write a short introduction to clustering and the aim of comparing K-Means and Gaussian Mixture Models on the chosen dataset.}
+
+\section*{DATASET}
+\todo{Describe the FIFA 22 player dataset: 1,766 outfield players with overall rating 75 or higher, and the two features used, shooting and defending.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{fifa_data.png}
+\caption{FIFA 22 player data in the shooting--defending plane, coloured by official position.}
+\end{figure}
+
+\section*{SIMILARITIES AND DIFFERENCES}
+\todo{List the similarities and differences between K-Means and Gaussian Mixture Models.}
+
+\section*{K-MEANS FORMULATION}
+\begin{equation}
+r_{ik} =
+\begin{cases}
+1, & k = \arg\min_j \|\mathbf{x}_i-\boldsymbol{\mu}_j\|^2,\\
+0, & \text{otherwise},
+\end{cases}
+\qquad
+J = \sum_{i=1}^{N}\sum_{k=1}^{K} r_{ik}\|\mathbf{x}_i-\boldsymbol{\mu}_k\|^2,
+\end{equation}
+\begin{equation}
+\boldsymbol{\mu}_k = \frac{\sum_{i=1}^{N} r_{ik}\mathbf{x}_i}{\sum_{i=1}^{N} r_{ik}}.
+\end{equation}
+
+\section*{GAUSSIAN MIXTURE MODEL FORMULATION}
+\begin{equation}
+p(\mathbf{x}) = \sum_{k=1}^{K}\pi_k\,\mathcal{N}(\mathbf{x};\boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k),
+\qquad
+\sum_{k=1}^{K}\pi_k = 1,
+\end{equation}
+\begin{equation}
+\mathcal{N}(\mathbf{x};\boldsymbol{\mu},\boldsymbol{\Sigma}) =
+\frac{1}{(2\pi)^{d/2}|\boldsymbol{\Sigma}|^{1/2}}
+\exp\!\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^{\mathsf T}
+\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right),
+\end{equation}
+\begin{equation}
+\gamma_{ik} = \frac{\pi_k\,\mathcal{N}(\mathbf{x}_i;\boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k)}
+{\sum_{j=1}^{K}\pi_j\,\mathcal{N}(\mathbf{x}_i;\boldsymbol{\mu}_j,\boldsymbol{\Sigma}_j)}.
+\end{equation}
+\begin{equation}
+N_k = \sum_{i=1}^{N}\gamma_{ik},\qquad
+\pi_k = \frac{N_k}{N},\qquad
+\boldsymbol{\mu}_k = \frac{1}{N_k}\sum_{i=1}^{N}\gamma_{ik}\mathbf{x}_i,
+\end{equation}
+\begin{equation}
+\boldsymbol{\Sigma}_k = \frac{1}{N_k}\sum_{i=1}^{N}\gamma_{ik}
+(\mathbf{x}_i-\boldsymbol{\mu}_k)(\mathbf{x}_i-\boldsymbol{\mu}_k)^{\mathsf T},
+\qquad
+z_i = \arg\max_k \gamma_{ik}.
+\end{equation}
+
+\section*{IMPLEMENTATION AND RESULTS}
+\todo{Explain the implementation setup: K = 3, K-Means initialization for GMM, and the contour grid used to draw cluster boundaries.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fifa_clusters.png}
+\caption{Cluster boundaries learned by K-Means and GMM on the FIFA 22 data.}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Cluster 0 & Cluster 1 & Cluster 2 \\
+\midrule
+K-Means centre $(x,y)$ & $(75.5, 39.4)$ & $(67.6, 71.6)$ & $(44.8, 77.3)$ \\
+K-Means size & 645 & 694 & 427 \\
+GMM mean $(x,y)$ & $(75.4, 39.9)$ & $(68.7, 71.2)$ & $(51.3, 75.9)$ \\
+GMM size & 657 & 536 & 573 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{OBSERVATIONS}
+\todo{Discuss the three groups found by both methods and compare the cluster boundaries in the two plots.}
+\todo{Discuss why GMM gives a larger defender cluster and where the boundaries differ because of covariance and cluster shape.}
+\todo{Discuss the difference between hard assignment in K-Means and soft responsibilities in GMM near overlapping regions.}
+
+\section*{INFERENCE}
+\todo{Write a short summary of the observations and what was learned about the similarities and differences between K-Means and GMM clustering.}
+
+\end{document}

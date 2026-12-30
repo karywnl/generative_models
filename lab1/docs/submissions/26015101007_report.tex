@@ -22,7 +22,8 @@
 {\Large\textbf{ASSIGNMENT REPORT-1}}\\[0.7cm]
 {\large\textbf{CLUSTERING WITH K-MEANS AND GAUSSIAN MIXTURE MODELS}}\\[1.7cm]
 \textbf{Submitted by:}\\[0.4cm]
-\textbf{KARTHIKEYAN M} [26120004]\\[1.8cm]
+\textbf{KARTHIKEYAN M}\\[0.3cm]
+\textbf{[26015101007]}\\[1.8cm]
 \textbf{Under the guidance of:}\\[0.4cm]
 \textbf{Dr. S. CHANDRAKALA}\\[1.5cm]
 \textbf{For the subject}\\[0.4cm]
@@ -36,10 +37,10 @@
 \end{titlepage}
 
 \section*{INTRODUCTION}
-\todo{Write a short introduction to clustering and the aim of comparing K-Means and Gaussian Mixture Models on the chosen dataset.}
+The assignment is about selecting a 2D dataset of our choice and then perform clustering with K-Means and Gaussian Mixture Models, display the clustering results and then observe the similarities and the differences.
 
 \section*{DATASET}
-\todo{Describe the FIFA 22 player dataset: 1,766 outfield players with overall rating 75 or higher, and the two features used, shooting and defending.}
+I took the FIFA dataset, that has ${1,766}$ outfield players, ${2}$ features both of them just ratings - defending and shooting. ${3}$ labels DEF, MID, ATT.
 
 \begin{figure}[H]
 \centering
@@ -48,7 +49,7 @@
 \end{figure}
 
 \section*{SIMILARITIES AND DIFFERENCES}
-\todo{List the similarities and differences between K-Means and Gaussian Mixture Models.}
+The similarities include they both need the hyper-parameters K. They both optimize using expectation maximization. They go through the same re-calculate and update loop. The differences is K-Means only considers mean for calculating which cluster it should belong to, while GMM considers not only mean but also variance.
 
 \section*{K-MEANS FORMULATION}
 \begin{equation}
@@ -93,7 +94,6 @@ z_i = \arg\max_k \gamma_{ik}.
 \end{equation}
 
 \section*{IMPLEMENTATION AND RESULTS}
-\todo{Explain the implementation setup: K = 3, K-Means initialization for GMM, and the contour grid used to draw cluster boundaries.}
 
 \begin{figure}[H]
 \centering
@@ -116,11 +116,7 @@ GMM size & 657 & 536 & 573 \\
 \end{center}
 
 \section*{OBSERVATIONS}
-\todo{Discuss the three groups found by both methods and compare the cluster boundaries in the two plots.}
-\todo{Discuss why GMM gives a larger defender cluster and where the boundaries differ because of covariance and cluster shape.}
-\todo{Discuss the difference between hard assignment in K-Means and soft responsibilities in GMM near overlapping regions.}
 
-\section*{INFERENCE}
-\todo{Write a short summary of the observations and what was learned about the similarities and differences between K-Means and GMM clustering.}
+The groups centres are pretty close to each other, the only difference is that in K-Means you would get a linear boundary as the distance metric only involves finding distance between the means. But in GMM we also involve the variance so the boundary doesn't end up linear. Another thing to notice is that in K-Means you have hard assignment (i.e.) a point must fully belong to one cluster and that only. In GMM we have soft assignment (i.e.) the point has responsibilities for each of the clusters. and the cluster with the maximum responsibilities gets the point at the end.
 
 \end{document}
